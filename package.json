@@ -1,0 +1,36 @@
+{
+  "name": "explorex-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered travel and local discovery platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @explorex/web\" \"npm run dev -w @explorex/api\"",
+    "dev:web": "npm run dev -w @explorex/web",
+    "dev:api": "npm run dev -w @explorex/api",
+    "build": "npm run build -w @explorex/shared && npm run build -w @explorex/api && npm run build -w @explorex/web",
+    "lint": "npm run lint -w @explorex/web && npm run lint -w @explorex/api",
+    "db:generate": "npm run db:generate -w @explorex/api",
+    "db:migrate": "npm run db:migrate -w @explorex/api",
+    "db:push": "npm run db:push -w @explorex/api",
+    "db:studio": "npm run db:studio -w @explorex/api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "framer-motion": "^12.42.2",
+    "lucide-react": "^1.23.0",
+    "react-icons": "^5.7.0"
+  }
+}
